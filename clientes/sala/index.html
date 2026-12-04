@@ -1,1 +1,477 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Propuesta Honeytek: salas de fructificación y poscosecha de gírgolas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--p2:#F2F1F8;--ink:#1A1938;--mut:#585775;--line:#D9D8E6;--navy:#292861;--yel:#E8AD26;--yel-soft:#FBF0CF;--acc:#292861;--onacc:#fff;
+--surf:var(--bg);--mut2:var(--mut);--teal:var(--acc);--lil:#6F62A8;--amb:#B97A06;--air:#2578A0;--cap:#6B7391;--cold-bg:#E1E0F1;--sel:var(--yel-soft);--dirty:#EFDCD5;--exist:var(--p2);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#100F2B;--p2:#1A1946;--ink:#EDEBFA;--mut:#A9A8C8;--line:#34336B;--acc:#E8AD26;--onacc:#16153A;--yel-soft:#3A3417;--cold-bg:#252458;--dirty:#3B2A2A;--lil:#A99FDA;--amb:#E8AD26;--air:#6CB6D9;--cap:#93A0C4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#100F2B;--p2:#1A1946;--ink:#EDEBFA;--mut:#A9A8C8;--line:#34336B;--acc:#E8AD26;--onacc:#16153A;--yel-soft:#3A3417;--cold-bg:#252458;--dirty:#3B2A2A;--lil:#A99FDA;--amb:#E8AD26;--air:#6CB6D9;--cap:#93A0C4;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3,h4{font-family:Archivo,"Arial Narrow",system-ui,sans-serif;font-stretch:115%;line-height:1.08;margin:0;letter-spacing:-.01em}
+p{margin:.4rem 0 1rem;max-width:68ch}
+a:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.hero{background:var(--navy);color:#fff;padding:clamp(28px,5vw,56px) clamp(20px,5vw,64px) clamp(32px,6vw,72px)}
+.hero>div{max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:64px;width:auto;display:block}
+.brand b{font:800 1.6rem Archivo,sans-serif;font-stretch:118%;color:var(--yel)}
+.hero h1{font-size:clamp(2.2rem,6.4vw,5rem);font-weight:800;max-width:15ch;margin:clamp(28px,6vw,64px) 0 18px;color:#fff}
+.hero .lead{font-size:clamp(1.05rem,2vw,1.3rem);max-width:46ch;color:#D8D7EE}
+.hero dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 28px;margin:clamp(28px,5vw,48px) 0 0;padding-top:20px;border-top:2px solid var(--yel)}
+.hero dt{color:#B8B7DA;font-size:.9rem}.hero dd{margin:2px 0 0;font-weight:600;font-size:1.05rem}
+.layout{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,40px) 40px}
+.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:4px;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1*clamp(20px,4vw,40px));padding:8px clamp(20px,4vw,40px);scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:6px;white-space:nowrap}
+.toc a[aria-current="true"]{background:var(--acc);color:var(--onacc)}
+.toc a span{opacity:.65;margin-right:6px}
+main{min-width:0}
+.glance{background:var(--yel);color:#1A1938;padding:clamp(18px,3vw,32px);margin:28px 0 0}
+.glance h2{font-size:1.5rem;margin-bottom:10px}
+.glance ul{list-style:none;margin:0;padding:0;max-width:none}
+.glance li{display:flex;justify-content:space-between;align-items:baseline;gap:6px 24px;flex-wrap:wrap;padding:12px 0;border-top:1px solid rgba(26,25,56,.28);margin:0}
+.glance li span small{display:block;font-size:.88rem;opacity:.8}
+.glance li b{font:800 1.35rem Archivo,sans-serif;font-stretch:112%;white-space:nowrap}
+.part{padding-top:56px}
+.ph2{display:flex;align-items:center;gap:16px;border-bottom:3px solid var(--yel);padding-bottom:14px;margin-bottom:14px}
+.num{flex:none;width:52px;height:52px;display:grid;place-items:center;background:var(--navy);color:var(--yel);font:800 1.7rem Archivo,sans-serif;border-radius:4px}
+.ph2 h2{font-size:clamp(1.55rem,4.2vw,2.5rem);font-weight:800}
+h3{font-size:clamp(1.2rem,2.6vw,1.5rem);font-weight:700;margin:2.2rem 0 .5rem}
+h4{font-size:1.05rem;font-weight:600;margin:1.4rem 0 .3rem}
+ul{padding-left:20px;max-width:68ch}li{margin:5px 0}
+.specs{display:flex;flex-wrap:wrap;gap:6px 26px;list-style:none;padding:12px 0 0;margin:6px 0 10px;border-top:1px solid var(--line);color:var(--mut);max-width:none}.specs b{color:var(--ink)}
+figure{margin:18px 0 8px;background:var(--p2);border-radius:6px;padding:14px;overflow-x:auto}
+figure svg{display:block;width:100%;min-width:560px;height:auto}
+figcaption{color:var(--mut);font-size:.92rem;margin-top:8px}
+svg text{fill:var(--ink);font:500 12px "Instrument Sans",system-ui,sans-serif}svg .m{fill:var(--mut)}
+.tbl,.tablewrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--p2);color:var(--acc);font-weight:700;font-size:.92rem}
+td.n,th.n{text-align:right;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px 32px;margin-top:12px}
+.cols div{border-top:3px solid var(--yel);padding-top:10px}.cols b{display:block;font-weight:700}.cols span{color:var(--mut)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 24px;margin:20px 0}
+.fact{border-top:3px solid var(--yel);padding-top:8px}.fact b{display:block;font:800 1.6rem Archivo,sans-serif;font-stretch:112%}.fact span{color:var(--mut);font-size:.92rem}
+.plan{background:var(--p2);border-radius:6px;padding:12px;margin-top:16px;overflow-x:auto}.plan svg{display:block;min-width:620px;width:100%;height:auto}
+.r{stroke:var(--ink);stroke-width:2}.t{fill:var(--ink);font:600 13px "Instrument Sans",sans-serif}.s{fill:var(--mut);font:400 11px "Instrument Sans",sans-serif}
+.note{border-left:4px solid var(--yel);padding:4px 0 4px 14px;margin:20px 0;max-width:68ch}
+.ph{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.ph button{font:600 1rem "Instrument Sans",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:6px;padding:9px 14px;cursor:pointer;min-height:44px}
+.ph button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+#vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+#vals div{background:var(--p2);border-radius:6px;padding:10px 14px}#vals small{display:block;color:var(--mut)}#vals strong{font:800 1.4rem Archivo,sans-serif}
+.total{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;background:var(--navy);color:#fff;padding:18px 22px;margin:14px 0;max-width:none}
+.total span{font-weight:600;color:var(--yel)}.total strong{font:800 clamp(1.8rem,5vw,2.6rem) Archivo,sans-serif;font-stretch:115%}.total em{font-style:normal;color:#D8D7EE}
+.gantt{display:grid;grid-template-columns:150px repeat(12,1fr);gap:4px 2px;background:var(--p2);border-radius:6px;padding:14px;font-size:.9rem;overflow-x:auto}
+.gantt>*{min-width:0}.gantt .w{color:var(--mut);text-align:center;font-size:.8rem}.gantt .l{padding-right:8px}.gantt .b{height:16px;background:var(--acc);border-radius:8px;align-self:center}
+.disc{margin-top:48px;border-left:4px solid var(--yel);background:var(--p2);padding:16px 18px;max-width:none}
+footer{padding:24px 0 8px;color:var(--mut);font-size:.92rem}
+@media (min-width:1000px){
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 56px}
+.toc{top:24px;align-self:start;flex-direction:column;overflow:visible;border:0;margin:56px 0 0;padding:0;background:none;gap:2px}
+body::before{display:none}
+.toc a{white-space:normal;padding:10px 12px;border-left:4px solid var(--line);border-radius:0}
+.toc a[aria-current="true"]{background:var(--p2);color:var(--ink);border-left-color:var(--yel)}
+html{scroll-padding-top:24px}}
+@media (max-width:600px){body{font-size:16px}.num{width:42px;height:42px;font-size:1.4rem}.gantt{grid-template-columns:110px repeat(12,minmax(18px,1fr))}.brand img{height:52px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero"><div>
+<div class="brand"><img src="data:image/png;base64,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" alt="Logo de Honeytek: hongo blanco sobre fondo amarillo" width="78" height="64"><b>Honeytek</b></div>
+<h1>Dos salas para la producción de hongos, de la obra a la entrega</h1>
+<p class="lead">Diseño, dirección de obra y puesta en marcha de las salas de fructificación y de poscosecha, más la provisión semanal de bloques de cultivo.</p>
+<dl><div><dt>Preparada para</dt><dd>Andrés Ridois</dd></div><div><dt>Preparada por</dt><dd>Honeytek</dd></div><div><dt>Fecha</dt><dd>4 de diciembre de 2026</dd></div><div><dt>Validez</dt><dd>15 días</dd></div></dl>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Secciones de la propuesta"><a href="#resumen">Resumen</a><a href="#p1"><span>1</span>Fructificación</a><a href="#p2"><span>2</span>Poscosecha</a><a href="#p3"><span>3</span>Bloques</a><a href="#p4"><span>4</span>Condiciones</a></nav>
+<main>
+<section id="resumen" class="glance"><h2>Resumen económico</h2><ul>
+<li><span>Sala de fructificación: diseño, dirección de obra y puesta en marcha<small>50 % al aceptar la propuesta y 50 % al finalizar los trabajos</small></span><b>USD 6.000</b></li>
+<li><span>Sala de poscosecha: diseño y puesta en marcha<small>50 % al aceptar la propuesta y 50 % al finalizar los trabajos</small></span><b>USD 3.000</b></li>
+<li><span>Provisión de 100 bloques semanales<small>Pago contra entrega</small></span><b>USD 1.300 por semana</b></li>
+<li><span>Inversión referencial en obra y equipos<small>Sujeto a relevamiento</small></span><b>USD 60.000</b></li>
+</ul></section>
+<section id="p1" class="part"><header class="ph2"><span class="num">1</span><h2>Diseño de una sala de fructificación</h2></header>
 
+
+<p>Sala de 30 m² con acondicionamiento civil, clima controlado y automatización con monitoreo remoto.</p>
+<ul class="specs"><li><b>5 × 6 m</b> · altura 3 m</li><li><b>3</b> estanterías de 5 niveles</li><li><b>≈ 450</b> bolsas de 5 kg</li><li><b>3,5–5 t</b> de girgolas por año</li></ul>
+<div id="sala">
+<h3>Cómo circula el aire en la sala</h3>
+<p>El aire filtrado y enfriado entra por arriba a través de un ducto textil. El CO₂, que pesa más que el aire, se extrae por la parte baja. La sala trabaja en ligera sobrepresión para frenar el ingreso de insectos y esporas.</p>
+<figure>
+<svg viewBox="0 0 760 310" role="img" aria-label="Corte de la sala con inyección de aire en altura y extracción en la parte baja">
+<defs>
+<marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--air)"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--amb)"/></marker>
+<pattern id="bg" width="21" height="30" patternUnits="userSpaceOnUse"><rect x="3" y="6" width="16" height="21" rx="6" fill="var(--cap)" opacity=".75"/><rect y="28" width="21" height="2" fill="var(--mut)"/></pattern>
+<g id="rk"><rect width="84" height="150" fill="url(#bg)"/><rect width="2" height="150" fill="var(--mut)"/><rect x="82" width="2" height="150" fill="var(--mut)"/></g>
+</defs>
+<rect x="30" y="22" width="700" height="258" rx="3" fill="none" stroke="var(--ink)" stroke-width="3"/>
+<line x1="30" y1="270" x2="730" y2="270" stroke="var(--ink)" stroke-width="3"/>
+<rect x="110" y="40" width="500" height="12" rx="6" fill="var(--air)" opacity=".35" stroke="var(--air)" stroke-dasharray="4 3"/>
+<line x1="610" y1="46" x2="640" y2="46" stroke="var(--air)" stroke-width="2"/>
+<rect x="640" y="34" width="80" height="110" rx="4" fill="var(--surf)" stroke="var(--air)" stroke-width="2"/>
+<text x="680" y="82" text-anchor="middle">Climatización</text><text x="680" y="98" text-anchor="middle" class="m">frío + control</text>
+<rect x="22" y="34" width="16" height="30" fill="var(--surf)" stroke="var(--mut)"/>
+<line x1="2" y1="49" x2="22" y2="49" stroke="var(--air)" stroke-width="2" marker-end="url(#ma)"/>
+<text x="2" y="14" class="m">Aire exterior + filtros G4/F7</text>
+<use href="#rk" x="170" y="120"/><use href="#rk" x="330" y="120"/><use href="#rk" x="490" y="120"/>
+<g stroke="var(--air)" stroke-width="2" fill="none"><line x1="212" y1="56" x2="212" y2="112" marker-end="url(#ma)"/><line x1="372" y1="56" x2="372" y2="112" marker-end="url(#ma)"/><line x1="532" y1="56" x2="532" y2="112" marker-end="url(#ma)"/><line x1="290" y1="60" x2="290" y2="250" stroke-dasharray="3 5" opacity=".6"/><line x1="450" y1="60" x2="450" y2="250" stroke-dasharray="3 5" opacity=".6"/></g>
+<g fill="var(--teal)"><circle cx="250" cy="62" r="3.5"/><circle cx="410" cy="62" r="3.5"/><circle cx="570" cy="62" r="3.5"/></g>
+<line x1="150" y1="254" x2="12" y2="254" stroke="var(--amb)" stroke-width="2" marker-end="url(#mo)"/>
+<circle cx="610" cy="96" r="6" fill="var(--lil)"/><line x1="610" y1="102" x2="610" y2="116" stroke="var(--lil)" stroke-width="2"/>
+<text x="120" y="82" class="m">Inyección en altura (ducto textil)</text>
+<text x="236" y="40" fill="var(--teal)" style="fill:var(--teal)">Nebulización</text>
+<text x="40" y="244" style="fill:var(--amb)">Extracción baja (CO₂)</text>
+<text x="570" y="116" class="m" text-anchor="start">Sensores T/HR/CO₂</text>
+<text x="380" y="296" text-anchor="middle" class="m">Piso con pendiente a desagüe · paneles sándwich PIR/PUR de 80–100 mm</text>
+</svg>
+<figcaption>Corte esquemático. Las flechas azules son aire tratado; la flecha ámbar es la extracción.</figcaption>
+</figure>
+
+<h4>Distribución en planta</h4>
+<figure>
+<svg viewBox="0 0 560 460" role="img" aria-label="Planta de la sala con tres estanterías, cuatro pasillos y franja técnica">
+<rect x="40" y="40" width="480" height="400" fill="var(--surf)" stroke="var(--ink)" stroke-width="4"/>
+<g fill="var(--surf)" stroke="var(--air)" stroke-width="1.5"><rect x="58" y="50" width="128" height="40" rx="4"/><rect x="204" y="50" width="108" height="40" rx="4"/><rect x="330" y="50" width="172" height="40" rx="4"/></g>
+<text x="122" y="74" text-anchor="middle">Evaporadora</text><text x="258" y="74" text-anchor="middle">Tablero y PLC</text><text x="416" y="74" text-anchor="middle">Filtros y compuerta de aire</text>
+<g fill="var(--cap)" fill-opacity=".35" stroke="var(--cap)" stroke-width="1.5"><rect x="104" y="104" width="72" height="336"/><rect x="240" y="104" width="72" height="336"/><rect x="376" y="104" width="72" height="336"/></g>
+<g text-anchor="middle"><text transform="translate(146 272) rotate(-90)">Estantería 1 · 5 niveles</text><text transform="translate(282 272) rotate(-90)">Estantería 2 · 5 niveles</text><text transform="translate(418 272) rotate(-90)">Estantería 3 · 5 niveles</text></g>
+<g class="m" text-anchor="middle"><text x="72" y="270" transform="rotate(-90 72 270)" class="m">pasillo 0,8 m</text><text x="208" y="270" transform="rotate(-90 208 270)" class="m">pasillo 0,8 m</text><text x="344" y="190" transform="rotate(-90 344 190)" class="m">pasillo 0,8 m</text><text x="480" y="270" transform="rotate(-90 480 270)" class="m">pasillo 0,8 m</text></g>
+<rect x="320" y="436" width="48" height="8" fill="var(--bg)"/><path d="M320 440 A48 48 0 0 1 368 392" fill="none" stroke="var(--mut)" stroke-dasharray="3 3"/>
+<text x="344" y="458" text-anchor="middle" class="m">Puerta hermética 1,2 m</text>
+<circle cx="344" cy="300" r="7" fill="none" stroke="var(--teal)" stroke-width="2"/><text x="358" y="304" style="fill:var(--teal)">Desagüe</text>
+<text x="280" y="26" text-anchor="middle" class="m">6,0 m</text><text x="18" y="244" text-anchor="middle" class="m" transform="rotate(-90 18 244)">5,0 m</text>
+</svg>
+<figcaption>Planta esquemática. Franja técnica arriba, tres estanterías de 4,2 × 0,9 m y pasillos de 0,8 m.</figcaption>
+</figure>
+</div>
+<div id="cultivo">
+<h3>Condiciones de cultivo y fases</h3>
+<p>Los valores son típicos de <i>Pleurotus ostreatus</i> y se afinan según la cepa. Elige una fase para ver su receta de control.</p>
+<div class="ph" role="group" aria-label="Fase de cultivo">
+<button aria-pressed="true" data-i="0">Inducción de primordios</button><button aria-pressed="false" data-i="1">Desarrollo</button><button aria-pressed="false" data-i="2">Cosecha y descanso</button>
+</div>
+<div id="vals"></div>
+<h4>Rangos generales de diseño</h4>
+<div class="tbl"><table>
+<tr><th>Parámetro</th><th>Rango</th></tr>
+<tr><td>Temperatura</td><td>12–18 °C cepas frías · 18–26 °C cepas cálidas</td></tr>
+<tr><td>Humedad relativa</td><td>85–95 %</td></tr>
+<tr><td>CO₂</td><td>menor a 800–1.000 ppm</td></tr>
+<tr><td>Renovaciones de aire</td><td>6–10 por hora (540–900 m³/h)</td></tr>
+<tr><td>Luz</td><td>8–12 h/día, 300–1.000 lux, LED 5.000–6.500 K</td></tr>
+</table></div>
+</div>
+<div id="civil">
+<h3>Acondicionamiento civil</h3>
+<p>La sala debe resistir humedad permanente y lavado con desinfectantes: superficies lisas, juntas selladas y desagüe propio.</p>
+<div class="cols">
+<div><b>Piso</b><span>Losa con pendiente de 1–2 %, revestimiento epóxico antideslizante y zócalo sanitario curvo.</span></div>
+<div><b>Muros y cielo</b><span>Panel sándwich PIR/PUR de 80–100 mm con acabado sanitario y barrera de vapor.</span></div>
+<div><b>Puerta</b><span>Puerta de cámara aislada con burlete y umbral hermético, apertura hacia afuera.</span></div>
+<div><b>Desagüe</b><span>Sumidero central con sifón, rejilla inox y punto de lavado con manguera.</span></div>
+<div><b>Sellado</b><span>Pasos de ductos y cables sellados con silicona sanitaria; sin puentes de condensación.</span></div>
+<div><b>Tomas de aire</b><span>Rejillas con malla anti-insectos de 0,5 mm y compuertas motorizadas.</span></div>
+</div>
+<p style="margin-top:14px">Opcional: antesala de 3–4 m² con pediluvio y lavamanos para mejorar la bioseguridad.</p>
+</div>
+<div id="clima">
+<h3>Climatización, ventilación y humidificación</h3>
+<div class="cols">
+<div><b>Frío</b><span>Equipo inverter de 9–12 kW, a confirmar con balance térmico. Calefacción de apoyo opcional.</span></div>
+<div><b>Ventilación</b><span>Inyección y extracción de 1.000 m³/h con motor EC o variador, filtros G4 + F7 y recirculación suave.</span></div>
+<div><b>Humidificación</b><span>Nebulización de alta presión o ultrasónica de 15–20 L/h con agua tratada.</span></div>
+<div><b>Electricidad e iluminación</b><span>Tablero IP65, luminarias LED IP65 regulables con fotoperiodo, puesta a tierra y UPS para el control.</span></div>
+</div>
+</div>
+<div id="control">
+<h3>Automatización y monitoreo</h3>
+<p>Un PLC lee los sensores y ajusta cada equipo para mantener la receta de la fase. El operador ve todo en una pantalla de 7 pulgadas y recibe alertas en el celular.</p>
+<figure>
+<svg viewBox="0 0 760 330" role="img" aria-label="Arquitectura de control: sensores, PLC, actuadores y pasarela remota">
+<defs><marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker></defs>
+<g stroke="var(--mut)" stroke-width="1.5" fill="none" marker-end="url(#mb)">
+<path d="M210 37 H250 V150 H290"/><path d="M210 79 H258 V150 H290"/><path d="M210 121 H266 V150 H290"/><path d="M210 163 H266 V150 H290"/><path d="M210 205 H258 V150 H290"/><path d="M210 247 H250 V150 H290"/>
+<path d="M470 150 H494 V37 H550"/><path d="M470 150 H502 V79 H550"/><path d="M470 150 H510 V121 H550"/><path d="M470 150 H510 V163 H550"/><path d="M470 150 H502 V205 H550"/><path d="M470 150 H494 V247 H550"/>
+</g>
+<g fill="var(--surf)" stroke="var(--cap)" stroke-width="1.5">
+<rect x="10" y="20" width="200" height="34" rx="6"/><rect x="10" y="62" width="200" height="34" rx="6"/><rect x="10" y="104" width="200" height="34" rx="6"/><rect x="10" y="146" width="200" height="34" rx="6"/><rect x="10" y="188" width="200" height="34" rx="6"/><rect x="10" y="230" width="200" height="34" rx="6"/></g>
+<g fill="var(--surf)" stroke="var(--amb)" stroke-width="1.5">
+<rect x="550" y="20" width="200" height="34" rx="6"/><rect x="550" y="62" width="200" height="34" rx="6"/><rect x="550" y="104" width="200" height="34" rx="6"/><rect x="550" y="146" width="200" height="34" rx="6"/><rect x="550" y="188" width="200" height="34" rx="6"/><rect x="550" y="230" width="200" height="34" rx="6"/></g>
+<rect x="290" y="96" width="180" height="108" rx="8" fill="var(--teal)"/>
+<text x="380" y="140" text-anchor="middle" style="fill:#fff;font-size:18px;font-weight:700">PLC</text><text x="380" y="162" text-anchor="middle" style="fill:#fff">Recetas · PID · alarmas</text>
+<rect x="290" y="270" width="180" height="46" rx="8" fill="var(--surf)" stroke="var(--lil)" stroke-width="1.5"/>
+<path d="M380 204 V270" stroke="var(--lil)" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+<text x="380" y="290" text-anchor="middle">Pasarela 4G / Wi-Fi</text><text x="380" y="306" text-anchor="middle" class="m">alertas e histórico</text>
+<g text-anchor="start"><text x="22" y="41">Temperatura y HR (×2)</text><text x="22" y="83">CO₂ NDIR (×2)</text><text x="22" y="125">Temperatura de sustrato (×4)</text><text x="22" y="167">Sensor exterior T/HR</text><text x="22" y="209">Presión diferencial de filtros</text><text x="22" y="251">Nivel de agua, inundación, puerta</text>
+<text x="562" y="41">Ventiladores con variador</text><text x="562" y="83">Compuerta de aire fresco</text><text x="562" y="125">Equipo de frío inverter</text><text x="562" y="167">Bomba y válvulas de nebulización</text><text x="562" y="209">Iluminación LED regulable</text><text x="562" y="251">Válvula de drenaje y lavado</text></g>
+<text x="110" y="290" text-anchor="middle" class="m">Entradas</text><text x="650" y="290" text-anchor="middle" class="m">Salidas</text>
+</svg>
+<figcaption>Arquitectura de control. Incluye modo manual de emergencia por equipo desde el tablero.</figcaption>
+</figure>
+<h4>Lógica de control</h4>
+<div class="cols">
+<div><b>Temperatura</b><span>PID sobre el equipo de frío con banda muerta para evitar ciclado.</span></div>
+<div><b>Humedad</b><span>Nebulización por pulsos con histéresis; se inhibe ante riesgo de condensación.</span></div>
+<div><b>CO₂</b><span>Si supera el límite, la compuerta y los ventiladores aumentan el aire fresco.</span></div>
+<div><b>Alarmas</b><span>Fuera de rango, falla de ventilador, filtro sucio, nivel bajo de agua, puerta abierta, corte eléctrico.</span></div>
+</div>
+</div>
+<div id="inversion">
+<h3>Inversión referencial</h3>
+<p>Corresponde a la obra y los equipos de ambas salas, y es independiente de los honorarios de la sección 4.</p>
+<p class="total"><span>TOTAL REFERENCIAL</span><strong>USD 60.000</strong><em>(sujeto a relevamiento)</em></p>
+<p style="margin-top:14px">No incluye imprevistos, impuestos, sustrato, semilla, incubación ni empaque.</p>
+</div>
+<div id="plazos">
+<h3>Cronograma de 12 semanas</h3>
+<div class="gantt" role="img" aria-label="Cronograma de 12 semanas">
+<span></span><span class="w">1</span><span class="w">2</span><span class="w">3</span><span class="w">4</span><span class="w">5</span><span class="w">6</span><span class="w">7</span><span class="w">8</span><span class="w">9</span><span class="w">10</span><span class="w">11</span><span class="w">12</span>
+<span class="l">Ingeniería y compras</span><i class="b" style="grid-column:2/4"></i>
+<span class="l">Obras civiles</span><i class="b" style="grid-column:3/7"></i>
+<span class="l">Paneles, ductos y red eléctrica</span><i class="b" style="grid-column:6/9"></i>
+<span class="l">Clima, humidificación y estanterías</span><i class="b" style="grid-column:8/11"></i>
+<span class="l">Tablero, sensores y programación</span><i class="b" style="grid-column:10/12"></i>
+<span class="l">Pruebas y capacitación</span><i class="b" style="grid-column:11/13"></i>
+<span class="l">Entrega y documentación</span><i class="b" style="grid-column:13/14"></i>
+</div>
+</div>
+
+</section>
+<section id="p2" class="part"><header class="ph2"><span class="num">2</span><h2>Sala de cosecha y poscosecha</h2></header>
+
+
+<p>Propuesta para 100 kg por semana, una sala de fructificación existente y venta de hongo fresco a granel.</p>
+
+
+
+
+<div class="facts">
+<div class="fact"><b>100 kg</b><span>por semana</span></div>
+<div class="fact"><b>35–50 kg</b><span>pico por día de cosecha</span></div>
+<div class="fact"><b>2–4 °C</b><span>cámara de frío</span></div>
+<div class="fact"><b>≈ 20 m²</b><span>superficie nueva</span></div>
+</div>
+
+<h3>Plano esquemático</h3>
+<p>Un solo sentido de circulación: del cultivo al frío y al despacho. Los residuos salen por un lado distinto.</p>
+<div class="plan">
+<svg viewBox="0 0 680 400" role="img" aria-label="Plano esquemático con sala de fructificación, antesala, selección, cámara de frío, despacho y zona de residuos">
+<defs><marker id="mpc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--cold)"/></marker></defs>
+<g transform="translate(30,30)">
+<!-- escala: 1 m = 60 px -->
+<rect x="0" y="0" width="210" height="240" fill="var(--exist)" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 5"/>
+<text class="t" x="105" y="115" text-anchor="middle">Sala de fructificación</text>
+<text class="s" x="105" y="134" text-anchor="middle">existente · 3,5 × 4 m</text>
+
+<rect class="r" x="210" y="0" width="90" height="120" fill="var(--sel)"/>
+<text class="t" x="255" y="52" text-anchor="middle">Antesala</text>
+<text class="s" x="255" y="70" text-anchor="middle">vestuario</text>
+<text class="s" x="255" y="85" text-anchor="middle">1,5 × 2 m</text>
+
+<rect class="r" x="300" y="0" width="180" height="180" fill="var(--sel)"/>
+<text class="t" x="390" y="78" text-anchor="middle">Selección y acondicionado</text>
+<text class="s" x="390" y="97" text-anchor="middle">12–16 °C · 3 × 3 m</text>
+<rect x="335" y="125" width="120" height="30" rx="2" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+<text class="s" x="395" y="144" text-anchor="middle">mesa 2 × 0,8 m</text>
+
+<rect class="r" x="480" y="0" width="120" height="120" fill="var(--cold-bg)"/>
+<text class="t" x="540" y="52" text-anchor="middle">Cámara de frío</text>
+<text class="s" x="540" y="70" text-anchor="middle">2–4 °C · 2 × 2 m</text>
+<text class="s" x="540" y="85" text-anchor="middle">≈ 25 cajones</text>
+
+<rect class="r" x="480" y="120" width="120" height="90" fill="var(--sel)"/>
+<text class="t" x="540" y="160" text-anchor="middle">Despacho</text>
+<text class="s" x="540" y="178" text-anchor="middle">2 × 1,5 m</text>
+
+<rect class="r" x="0" y="240" width="60" height="90" fill="var(--dirty)"/>
+<text class="t" x="30" y="282" text-anchor="middle">Residuos</text>
+<text class="s" x="30" y="300" text-anchor="middle">1 × 1,5 m</text>
+
+<!-- flujo -->
+<path d="M150 75 H300 V0" fill="none"/>
+<path d="M170 60 H230 M280 60 H330 M480 60 H500 M540 120 V135 M395 160 V200 H540 V190" fill="none" stroke="var(--cold)" stroke-width="2.5" marker-end="url(#mpc)"/>
+<path d="M60 240 V200" fill="none" stroke="var(--warn)" stroke-width="2.5" stroke-dasharray="5 4"/>
+<path d="M30 190 V240" fill="none" stroke="var(--warn)" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#mpc)"/>
+<text class="s" x="610" y="95">salida</text>
+<text class="s" x="610" y="165">camión o</text>
+<text class="s" x="610" y="178">utilitario</text>
+<!-- leyenda -->
+<line x1="150" y1="270" x2="180" y2="270" stroke="var(--cold)" stroke-width="2.5" marker-end="url(#mpc)"/>
+<text class="s" x="190" y="274">producto</text>
+<line x1="270" y1="270" x2="300" y2="270" stroke="var(--warn)" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#mpc)"/>
+<text class="s" x="310" y="274">residuos</text>
+<text class="s" x="150" y="304">Escala: 1 m ≈ 60 px. Medidas orientativas, a validar en obra.</text>
+</g>
+</svg>
+</div>
+
+<h3>Superficies</h3>
+<div class="tablewrap"><table>
+<tr><th>Área</th><th>Medida</th><th>Qué lleva</th></tr>
+<tr><td>Cámara de frío</td><td>2 × 2 × 2,3 m</td><td>Módulo prefabricado, estantes lavables, aire circulando entre cajones.</td></tr>
+<tr><td>Selección y acondicionado</td><td>3 × 3 m</td><td>Mesa de acero inoxidable, balanza, lavamanos, piso lavable. 12–16 °C.</td></tr>
+<tr><td>Antesala y vestuario</td><td>1,5 × 2 m</td><td>Pediluvio, lavamanos de pedal, ropa y barbijos.</td></tr>
+<tr><td>Despacho</td><td>2 × 1,5 m</td><td>Pegado a la cámara, con salida exterior.</td></tr>
+<tr><td>Residuos</td><td>1 × 1,5 m</td><td>Sustrato agotado, bolsas y descartes, sin cruzarse con el producto.</td></tr>
+<tr><td><b>Total nuevo</b></td><td><b>≈ 18–22 m²</b></td><td>Más la sala de fructificación existente.</td></tr>
+</table></div>
+
+<h3>Frío</h3>
+<ul>
+<li>Bajar el hongo a 2–4 °C dentro de 1 a 2 horas de cosechado.</li>
+<li>Equipo de 1/2 a 1 HP con evaporador holgado y termostato. El cálculo final lo confirma el proveedor de la cámara.</li>
+<li>A esta escala no hace falta prefrío por aire forzado. Alcanza con no apilar los cajones en bloque.</li>
+<li>Entrar los cajones sin tapa ni film cerrado para evitar condensación.</li>
+<li>HR de 85–90 % y aire suave. No lavar el hongo.</li>
+</ul>
+
+<h3>Envase y manejo</h3>
+<ul>
+<li>Cajones plásticos de 3–5 kg, de poca altura, con papel o film microperforado.</li>
+<li>Cosechar con el borde del sombrero aún levemente enrollado. Cortar la base del pie sin dañar el sombrero.</li>
+<li>Etiqueta con lote, fecha de cosecha y peso, para tener trazabilidad.</li>
+</ul>
+
+<h3>Sanidad y personal</h3>
+<ul>
+<li>Paneles sándwich lisos, zócalo curvo, piso continuo con pendiente de 1–2 % a sumidero con sifón.</li>
+<li>Extracción localizada de aire en cosecha y selección, con aire limpio en positivo hacia la sala de selección.</li>
+<li>Limpieza y desinfección por turno, y control de moscas del hongo con mallas y trampas.</li>
+</ul>
+<p class="note">Las esporas de <i>Pleurotus</i> pueden causar alergia y neumonitis por exposición repetida. Usar barbijo FFP2, guantes y ropa exclusiva.</p>
+
+<h3>Prioridades para empezar</h3>
+<ul>
+<li>Cámara de frío de 2 × 2 m con equipo bien dimensionado.</li>
+<li>Sala de selección con piso lavable, mesa y lavamanos.</li>
+<li>Extracción de aire y protección respiratoria para el personal.</li>
+<li>Cajones, balanza y etiquetado por lote.</li>
+<li>Plan de limpieza por turno y control de plagas.</li>
+</ul>
+
+
+</section>
+<section id="p3" class="part"><header class="ph2"><span class="num">3</span><h2>100 bloques semanales para fructificación</h2></header>
+
+
+
+<p>Además del diseño de las salas, se ofrece la provisión semanal de bloques de sustrato para abastecer la sala de fructificación y alcanzar la producción de 100 kg por semana de la sala de poscosecha.</p>
+<div class="facts">
+<div class="fact"><b>100</b><span>bloques por semana</span></div>
+<div class="fact"><b>USD 1.300</b><span>por semana de provisión</span></div>
+<div class="fact"><b>USD 13</b><span>por bloque</span></div>
+<div class="fact"><b>Contra entrega</b><span>forma de pago</span></div>
+</div>
+<h3>Cómo encaja con las salas</h3>
+<ul>
+<li>La sala de fructificación tiene capacidad para unas 450 bolsas de 5 kg. Con 100 bloques nuevos por semana, la sala se renueva en un ciclo de unas 4 a 5 semanas.</li>
+<li>Con un rendimiento referencial de aproximadamente 1 kg de hongo fresco por bloque, 100 bloques por semana equivalen a los 100 kg semanales para los que se dimensiona la sala de poscosecha. Este rendimiento depende de la cepa, el sustrato y el manejo, y debe validarse.</li>
+</ul>
+<h3>Condiciones de la provisión</h3>
+<div class="tablewrap"><table>
+<tr><th>Concepto</th><th>Detalle</th></tr>
+<tr><td>Cantidad</td><td>100 bloques por semana</td></tr>
+<tr><td>Valor</td><td>USD 1.300 por semana (USD 13 por bloque), en dólares estadounidenses, sin impuestos</td></tr>
+<tr><td>Forma de pago</td><td>Contra entrega de cada partida semanal</td></tr>
+<tr><td>Presentación</td><td>Bloques de 5 kg, colonizados y listos para fructificar (a confirmar)</td></tr>
+<tr><td>A definir con el cliente</td><td>Cepa, tipo de sustrato, día y lugar de entrega semanal, y criterio de reposición ante bloques contaminados</td></tr>
+</table></div>
+
+</section>
+<section id="p4" class="part"><header class="ph2"><span class="num">4</span><h2>Costos, pagos y alcance</h2></header>
+
+
+
+<p>Valores en dólares estadounidenses, sin impuestos. Validez de la oferta: 15 días.</p>
+<div class="facts">
+<div class="fact"><b>USD 6.000</b><span>sala de fructificación</span></div>
+<div class="fact"><b>USD 3.000</b><span>sala de poscosecha</span></div>
+<div class="fact"><b>USD 1.300</b><span>por semana, 100 bloques</span></div>
+</div>
+<h3>Honorarios y forma de pago</h3>
+<div class="tablewrap"><table>
+<tr><th>Concepto</th><th class="n">Valor (USD)</th><th class="n">Al aceptar (50 %)</th><th class="n">Al finalizar (50 %)</th></tr>
+<tr><td>Sala de fructificación: diseño, dirección de obra y puesta en marcha</td><td class="n">6.000</td><td class="n">3.000</td><td class="n">3.000</td></tr>
+<tr><td>Sala de poscosecha: diseño y puesta en marcha</td><td class="n">3.000</td><td class="n">1.500</td><td class="n">1.500</td></tr>
+<tr><td><b>Total servicios de diseño</b></td><td class="n"><b>9.000</b></td><td class="n"><b>4.500</b></td><td class="n"><b>4.500</b></td></tr>
+<tr><td>Provisión de 100 bloques semanales</td><td class="n">1.300 por semana</td><td class="n" colspan="2">Pago contra entrega</td></tr>
+</table></div>
+<p>El primer 50 % se abona al aceptar la propuesta y el 50 % restante al finalizar los trabajos de cada sala, con la entrega de la documentación y el acta de puesta en marcha.</p>
+
+<h3>Qué incluye cada servicio</h3>
+<div class="cols">
+<div><b>Fructificación: diseño</b><span>Ingeniería de la sala, circulación de aire, especificación civil y de climatización, automatización y documentación para cotizar y ejecutar.</span></div>
+<div><b>Fructificación: dirección de obra</b><span>Supervisión técnica de obra civil, paneles e instalaciones, revisión de cotizaciones, control de calidad y seguimiento del cronograma de 12 semanas.</span></div>
+<div><b>Fructificación: puesta en marcha</b><span>Calibración de sensores y equipos, pruebas de funcionamiento, carga de recetas por fase, capacitación de 2 jornadas y manual de operación.</span></div>
+<div><b>Poscosecha: diseño</b><span>Plano con flujo en un solo sentido, especificación de la cámara de frío, selección, antesala, despacho, sanidad y protocolos de manejo.</span></div>
+<div><b>Poscosecha: puesta en marcha</b><span>Verificación de lo construido, prueba de la cámara (descenso de temperatura, uniformidad y humedad), ajuste del flujo de trabajo y capacitación.</span></div>
+</div>
+
+<h3>Entregables</h3>
+<div class="tablewrap"><table>
+<tr><th>Sala</th><th>Entregables</th></tr>
+<tr><td>Fructificación</td><td>Planos y memoria técnica, especificaciones de equipos y materiales, esquema de automatización y recetas de control, informes de visita de obra, acta de puesta en marcha y manual de operación.</td></tr>
+<tr><td>Poscosecha</td><td>Planos y memoria técnica, especificaciones de cámara y equipamiento, protocolos de manejo y sanidad, acta de puesta en marcha.</td></tr>
+</table></div>
+
+<h3>Plazos</h3>
+<ul>
+<li>El diseño de ambas salas se entrega dentro de un plazo a definir, contado desde el anticipo y la recepción de la información del sitio.</li>
+<li>La dirección de obra acompaña la ejecución, estimada en 12 semanas para la sala de fructificación.</li>
+<li>Los plazos de obra dependen de los contratistas, la disponibilidad de equipos y el clima, y pueden variar.</li>
+</ul>
+
+<h3>Qué no está incluido</h3>
+<ul>
+<li>La ejecución de la obra civil, la compra de paneles, equipos, sensores, estanterías y materiales, y la mano de obra de contratistas. La inversión referencial de cada sala es independiente de estos honorarios.</li>
+<li>Impuestos, tasas, habilitaciones y trámites municipales o sanitarios.</li>
+<li>Sustrato, semilla, incubación y empaque, salvo la provisión de bloques de la sección 3.</li>
+<li>Viajes, traslados y viáticos (a definir).</li>
+<li>Visitas de obra adicionales a las acordadas y cambios de alcance posteriores a la aprobación del diseño, que se cotizan por separado.</li>
+</ul>
+
+<h3>Responsabilidades del cliente</h3>
+<ul>
+<li>Facilitar el acceso al local y la información necesaria: ubicación y clima, estado del local, suministro eléctrico y calidad del agua.</li>
+<li>Definir la cepa y el volumen objetivo de producción.</li>
+<li>Contratar y pagar directamente a los proveedores y contratistas de obra y equipos.</li>
+<li>Aprobar el diseño en tiempo para no demorar la ejecución.</li>
+<li>Cumplir las habilitaciones y normas sanitarias locales.</li>
+</ul>
+
+<h3>Condiciones generales</h3>
+<ul>
+<li>Las cifras de producción, capacidades y rangos de cultivo son referenciales y deben validarse con la cepa, el sustrato, el clima y el estado real del local. No constituyen una garantía de rendimiento.</li>
+<li>La propiedad intelectual de los diseños se transfiere al cliente para su uso en estas instalaciones una vez abonados los honorarios.</li>
+<li>Cualquiera de las partes puede rescindir con aviso por escrito. Los trabajos realizados hasta ese momento se abonan en proporción al avance, y el anticipo no es reembolsable por el trabajo ya ejecutado.</li>
+</ul>
+
+</section>
+
+<p class="disc"><b>Aviso.</b> Esta propuesta está sujeta a las modificaciones necesarias que surjan del relevamiento del sitio y de la información definitiva del proyecto: ubicación y clima, estado del local, suministro eléctrico, calidad del agua, cepa y volumen objetivo. Las cifras, capacidades, rangos y valores referenciales deben validarse y no constituyen una garantía de rendimiento.</p>
+<footer>Supuesto base de poscosecha: 3 días de cosecha por semana.</footer>
+</main></div>
+<script>
+(function(){var L=document.querySelectorAll('.toc a'),S=document.querySelectorAll('main section');
+if(!('IntersectionObserver' in window))return;
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){L.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-20% 0px -70% 0px'});
+S.forEach(function(s){o.observe(s)});})();
+</script>
+<script>
+(function(){
+var P=[["14–16 °C","90–95 %","< 1.000 ppm","12 h · ≈ 500 lux"],["15–18 °C","85–90 %","< 800 ppm","12 h"],["16–18 °C","80–85 %","< 1.000 ppm","8 h"]],L=["Temperatura","Humedad relativa","CO₂","Luz"],v=document.getElementById("vals"),b=document.querySelectorAll(".ph button");
+function s(i){v.innerHTML=P[i].map(function(x,k){return"<div><small>"+L[k]+"</small><strong>"+x+"</strong></div>"}).join("");b.forEach(function(e,k){e.setAttribute("aria-pressed",k==i)})}
+b.forEach(function(e){e.addEventListener("click",function(){s(+e.dataset.i)})});s(0);
+})();
+</script>
+</body></html>
